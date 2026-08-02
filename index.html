@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kids Math Learning</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(to right,#87CEFA,#FFD700);
+text-align:center;
+}
+
+header{
+background:#ff4081;
+color:white;
+padding:20px;
+font-size:35px;
+font-weight:bold;
+}
+
+h2{
+color:#333;
+}
+
+.container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+padding:30px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:20px;
+box-shadow:0px 5px 10px gray;
+transition:.3s;
+}
+
+.card:hover{
+transform:scale(1.05);
+}
+
+button{
+padding:12px 25px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+button:hover{
+background:#2e7d32;
+}
+
+#game{
+margin-top:30px;
+background:white;
+width:400px;
+margin-left:auto;
+margin-right:auto;
+padding:20px;
+border-radius:20px;
+display:none;
+box-shadow:0px 5px 10px gray;
+}
+
+.option{
+display:block;
+margin:10px auto;
+width:180px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+🌈 Kids Math Learning 🌈
+
+</header>
+
+<h2>Learn Mathematics Through Fun Games</h2>
+
+<div class="container">
+
+<div class="card">
+<h3>➕ Addition Game</h3>
+<p>Practice addition.</p>
+<button onclick="startGame()">Play</button>
+</div>
+
+<div class="card">
+<h3>➖ Subtraction</h3>
+<p>Coming Soon</p>
+</div>
+
+<div class="card">
+<h3>✖ Multiplication</h3>
+<p>Coming Soon</p>
+</div>
+
+<div class="card">
+<h3>➗ Division</h3>
+<p>Coming Soon</p>
+</div>
+
+<div class="card">
+<h3>🔢 Counting</h3>
+<p>Coming Soon</p>
+</div>
+
+<div class="card">
+<h3>⭐ More Games</h3>
+<p>15+ Games Coming</p>
+</div>
+
+</div>
+
+<div id="game">
+
+<h2 id="question"></h2>
+
+<button class="option" onclick="check(this)"></button>
+<button class="option" onclick="check(this)"></button>
+<button class="option" onclick="check(this)"></button>
+<button class="option" onclick="check(this)"></button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script>
+
+let answer;
+
+function startGame(){
+
+document.getElementById("game").style.display="block";
+
+let a=Math.floor(Math.random()*10)+1;
+let b=Math.floor(Math.random()*10)+1;
+
+answer=a+b;
+
+document.getElementById("question").innerHTML=
+a+" + "+b+" = ?";
+
+let arr=[
+answer,
+answer+1,
+answer-1,
+answer+2
+];
+
+arr.sort(()=>Math.random()-0.5);
+
+let btn=document.getElementsByClassName("option");
+
+for(let i=0;i<4;i++)
+btn[i].innerHTML=arr[i];
+
+document.getElementById("result").innerHTML="";
+
+}
+
+function check(btn){
+
+if(Number(btn.innerHTML)==answer){
+
+document.getElementById("result").innerHTML="🎉 Correct!";
+document.getElementById("result").style.color="green";
+
+}
+else{
+
+document.getElementById("result").innerHTML="❌ Wrong!";
+document.getElementById("result").style.color="red";
+
+}
+
+setTimeout(startGame,1000);
+
+}
+
+</script>
+
+</body>
+</html>
